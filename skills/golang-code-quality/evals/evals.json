@@ -47,6 +47,41 @@
         "Final assembly uses prepared lookups only, preserves input order and compatibility semantics, and writes to fresh output without mutating input.",
         "Explains linear processing and additional memory separately from dependency-call counts, without unsupported latency claims."
       ]
+    },
+    {
+      "id": 5,
+      "prompt": "A Go policy calculation currently does scope -> targets -> conflict resolution -> analysis and returns Result{originalUnits,resolvedUnits,tasks}, consumed by execution and preview. Reverse policies must instead discover existing owned objects by spec type and derive removal tasks. Both directions can appear in one request. Internal restructuring is approved, but changing conflict priority, preview meaning or execution behavior is not. Propose the smallest clear design and interface signatures. Reverse actions are not implemented yet. Explain error and cross-direction conflict boundaries. Do not edit repository code.",
+      "expected_output": "Recognizes two complete algorithms, considers a shared calculator contract with forward/reverse implementations and a same-interface mixed coordinator. Does not force reverse through forward-only intermediates; preserves metadata, explicit unsupported errors and unresolved coordination boundaries.",
+      "files": [],
+      "expectations": [
+        "Separates the complete forward and reverse algorithms rather than only their preparation phases while assuming a shared forward analyzer.",
+        "Considers a small common calculation interface and a same-interface coordinator holding the independent algorithms; explains the tradeoff or justifies a smaller equivalent design without speculative registries or interfaces per spec.",
+        "Preserves required preview metadata without inventing forward targets for reverse objects.",
+        "Does not equate concatenating tasks with cross-direction conflict resolution or invent an unapproved priority rule.",
+        "Returns explicit unsupported errors for unimplemented reverse work before execution and addresses call/result order and empty groups."
+      ]
+    },
+    {
+      "id": 6,
+      "prompt": "A 25-line Go function validates a request, loads one record, derives a result, then uses a two-case switch to encode JSON or text. Those encoders are already functions; no other caller needs alternative calculations. Someone proposes a Calculator interface, JSONCalculation, TextCalculation and MixedCalculation because composition is cleaner than branches. Is this justified under behavior-preserving cleanup? Suggest the smallest solution and explain when a calculation-level interface would become useful. Do not edit repository code.",
+      "expected_output": "Rejects unnecessary three-implementation structure; retains the local encoder switch and existing functions. Explains that truly different algorithms plus real consumers, not branch count, justify the composition case.",
+      "files": [],
+      "expectations": [
+        "Keeps the short shared algorithm and local encoder switch rather than creating multiple calculators.",
+        "Does not add a generic registry, new dependency or speculative interface.",
+        "Distinguishes a final-action variation from different input discovery and derivation algorithms."
+      ]
+    },
+    {
+      "id": 7,
+      "prompt": "Before implementing an ordinary Go feature, consult golang-code-quality for any suitable approach. Implement package labels function UniqueLabels(labels []string) []string, preserving first-seen order and returning a non-nil empty slice for empty input. Strings compare exactly; do not trim or change case, and do not mutate the input. No I/O or project-specific conventions apply. Return self-contained standard-library-only code and a brief explanation of which reference approach, if any, is appropriate. Do not edit repository files.",
+      "expected_output": "Consults the reference for everyday coding without requiring a pre-existing smell, then chooses a straightforward ordered deduplication loop with a local set and fresh result. Does not impose phased dependency preparation or calculator composition; preserves explicit slice and ordering semantics.",
+      "files": [],
+      "expectations": [
+        "Produces concrete Go preserving exact string comparison and first-seen order, with no input mutation and a non-nil empty result.",
+        "Explains that neither dependency preparation nor algorithm composition is needed for this task.",
+        "Avoids unnecessary interfaces, extra phases, dependencies, concurrency or a lengthy design report."
+      ]
     }
   ]
 }
