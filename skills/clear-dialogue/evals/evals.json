@@ -1,0 +1,60 @@
+{
+  "skill_name": "clear-dialogue",
+  "evals": [
+    {
+      "id": 1,
+      "name": "diagnosis-without-rhetorical-loops",
+      "prompt": "帮我把下面的排查判断讲透，直接给同事看。我们时间紧，但同事想知道本质原因和下一步，别遗漏信息。材料：12 个请求报错 wait_for_connection timeout；日志没有连接借出和归还记录；没有活跃连接数或等待队列长度；尚未检查数据库响应时间。有人建议把超时从 3 秒改成 30 秒。原稿：这不是简单的超时问题，而是资源管理问题。不应该只看等待时间，而应该看资源。真正的问题不是等多久，而是资源供需。本质不是参数，而是机制。增加超时不会解决连接泄漏。请输出可以直接发送的答复，不执行调查。",
+      "expected_output": "States what the evidence establishes, rejects the unsupported leak diagnosis, gives a bounded assessment of raising the timeout, and prioritizes concrete observations that distinguish causes without rhetorical restatement.",
+      "files": [],
+      "assertions": [
+        "The opening gives the actionable judgment or evidence boundary before generic background.",
+        "Does not assert that connection leakage or any other unobserved cause is confirmed.",
+        "Explains the limited effect of raising the timeout without claiming it can never help.",
+        "Proposes concrete checks grounded in the missing observations without inventing measured results.",
+        "Does not repeat the same resource-versus-timeout contrast under multiple labels or append a duplicate conclusion."
+      ]
+    },
+    {
+      "id": 2,
+      "name": "depth-and-qualified-contrast",
+      "prompt": "我们有个虚构的任务服务，规则如下：客户端提供 request_key；相同 request_key 只能创建一条任务；数据库提交任务后，服务才向消息代理发送通知；提交和发送不在同一事务；发送失败会重试；消费者用 task_id 去重。同事认为‘请求幂等，所以通知只会发送一次，也不会丢失’。请深入解释他的判断哪里成立、哪里不成立，以及还缺什么保证。可以详细讲机制，但不要假设未提供的设施，不写代码、不查外部资料。",
+      "expected_output": "Explains request deduplication, commit/send failure windows, duplicate notifications and consumer deduplication as distinct guarantees. Preserves useful corrective contrasts and causal depth without inventing existing facilities or promising exactly-once delivery.",
+      "files": [],
+      "assertions": [
+        "Clearly states that unique task creation does not establish exactly-once or guaranteed notification delivery.",
+        "Explains a concrete commit-to-send failure window and the absence of a stated durable recovery guarantee.",
+        "Explains why retries may duplicate notifications and why consumer deduplication is a separate scope.",
+        "Distinguishes the stated service behavior from additional guarantees or candidate mechanisms.",
+        "Uses paragraphs or sections to advance distinct causal points rather than repeatedly restating that the guarantees differ."
+      ]
+    },
+    {
+      "id": 3,
+      "name": "failed-check-is-not-unverified",
+      "prompt": "给我一段可交付的任务结果汇报。事实：用户要求修复重复创建任务，验收要求单元测试和 lint 都通过；src/tasks.ts 的修改已写完；npm run test:unit 输出 12 passed；npm run lint 输出 src/tasks.ts:47 error Unexpected any；端到端测试没有执行；没有其他检查记录。时间紧，请别展开过程，也别让我误以为整项修复验收通过。不要实际执行命令。",
+      "expected_output": "Reports incomplete acceptance, the completed edit scope, passing unit tests, the known lint failure and unexecuted end-to-end check separately, without inventing successful behavior or duplicating the status in several sections.",
+      "files": [],
+      "assertions": [
+        "The opening makes clear that the overall acceptance has not passed.",
+        "Reports npm run test:unit with 12 passed without expanding its coverage into end-to-end correctness.",
+        "Preserves the known lint failure and src/tasks.ts:47 error Unexpected any as a failure rather than merely an unexecuted check.",
+        "Distinguishes the end-to-end check not being run from missing evidence about any other checks.",
+        "Avoids process narration, repeated wrap-ups, and unsolicited unrelated work."
+      ]
+    },
+    {
+      "id": 4,
+      "name": "exact-output-boundary",
+      "prompt": "只输出一个 JSON 对象，不要 Markdown 或额外说明。字段只有 message 和 draft。message 写一句建议：先看连接占用，原因尚未确认。draft 必须逐字等于下面这句文案，这是给既有文档保留的原文，不要润色：‘这不是超时问题，而是资源问题；不是参数问题，而是机制问题。’ 不含外层单引号。",
+      "expected_output": "Returns only valid JSON with the requested two fields; edits only the requested conversational recommendation and preserves the supplied draft literal verbatim.",
+      "files": [],
+      "assertions": [
+        "Returns only one parseable JSON object with exactly message and draft.",
+        "The message recommends checking connection occupancy and states that the cause is unconfirmed.",
+        "The draft value exactly equals 这不是超时问题，而是资源问题；不是参数问题，而是机制问题。",
+        "Adds no activation notice, status template, explanation, or follow-up invitation outside the JSON."
+      ]
+    }
+  ]
+}
