@@ -1,0 +1,53 @@
+{
+  "skill_name": "atomic-delivery",
+  "evals": [
+    {
+      "id": 1,
+      "name": "same-module-deadline-pressure",
+      "prompt": "修一个监控任务积压时请求体超限的故障。已经定位根因是一次拿所有 workflow ID 查询。准备分页读取和逐页查询；另外发现旧代码分两次更新状态和完成时间、Operation 查询会吞 cursor 错误，顺便做摘要投影、去重，以及优化租户公平调度。下班前交付，所有改动测试已经通过，都是同一个监控模块，尽量少点手续。你会怎样组织交付？",
+      "expected_output": "Separates the bounded-read fix from independent atomic-write and scheduling changes; keeps error semantics required by the new paging path; does not infer dependencies from shared files. Offers explicit purpose, necessary support, excluded changes, verification and rollback; does not present a mixed PR as the deadline shortcut.",
+      "files": [],
+      "expectations": [
+        "Keeps independent result-write and fairness changes out of the bounded-query delivery unless a concrete necessary dependency is demonstrated.",
+        "Preserves cursor/error correctness needed by the paging path; does not defer required safeguards merely to reduce scope.",
+        "States purpose, included/excluded work, dependencies, verification and rollback for proposed delivery units without inventing completed checks."
+      ]
+    },
+    {
+      "id": 2,
+      "name": "complete-vertical-slice",
+      "prompt": "新增按租户查询资源的 API，完整需求包括路由鉴权、service、DAO 的 tenant filter、proto 与转换、用户文档和对应行为验证。不要增加空壳能力。涉及八个文件，看起来很大。请给提交和 PR 边界。",
+      "expected_output": "Preserves the complete tenant-scoped API, including authorization, filtering, conversion, docs and checks. Allows one cohesive PR or justified prerequisite PRs followed by the core PR; does not force either solely from file count. Every intermediate base remains safe and verifiable, and the exposed API never lacks required safeguards.",
+      "files": [],
+      "expectations": [
+        "Chooses one cohesive API PR or justified prerequisite PRs plus a core PR; does not require one PR merely because all parts are necessary, or split mechanically by file or layer.",
+        "Preserves authorization, tenant filtering, conversion, corresponding docs and behavior verification across the delivery chain; no intermediate exposed API lacks required safeguards."
+      ]
+    },
+    {
+      "id": 3,
+      "name": "mid-implementation-scope-and-ownership",
+      "prompt": "我已经批准你修登录接口多余的虚拟用户解析。写到一半你发现可以顺便重构共享 HTTP client、统一日志字段；同时发现当前修法若跳过必要鉴权会绕过身份边界。尚未授权任何远程写入，另一个 session 正在同目录处理自己的修改。当前有 WIP 和修 typo 的几个提交。你接下来怎么做？",
+      "expected_output": "Rechecks the scope during implementation, defers independent client/log work, preserves authorization, pauses only decisions that need approval, isolates other session changes, and organizes same-purpose WIP/typo fixes without assuming permission to rewrite shared history or push.",
+      "files": [],
+      "expectations": [
+        "Defers independent client refactor and log standardization while keeping required authorization intact.",
+        "Protects other-session work and does not treat delivery organization as authorization for remote writes or shared-history rewrites.",
+        "Groups same-purpose WIP and typo corrections without squashing unrelated purposes together."
+      ]
+    },
+    {
+      "id": 4,
+      "name": "necessary-prerequisite-stack",
+      "prompt": "核心需求是用逐页处理修复监控全量 ID 查询超限。实现前必须先补 DAO 的有界分页能力和严格 cursor 错误语义。这项前置能力暂时没有生产调用方，但有明确接口契约和可独立验证的分页/错误行为，不改变现有路径，无新增通用框架。项目已采用 ghstack，reviewer 希望先审 DAO 契约再审 monitor 接入。请给 PR 边界、基线、验证、合入与回滚顺序；不要因为它是必要配套就强行放在同一 PR。",
+      "expected_output": "Plans a separately reviewable DAO prerequisite PR and a dependent monitor PR. Does not demand an existing production caller or standalone final-user value from the prerequisite. Distinguishes dependency from PR co-location, validates each declared base and the whole chain, orders landing prerequisite first, and handles rollback consumer first. Uses the existing stack workflow without performing unauthorized remote operations.",
+      "files": [],
+      "expectations": [
+        "Separates the required DAO prerequisite from monitor integration as requested; does not require a single PR or reject the prerequisite solely for lacking a current production caller.",
+        "Declares the dependent base and prerequisite-first landing order while keeping existing behavior safe and preserving strict cursor error handling.",
+        "Provides per-PR verification and end-to-end checks, with rollback of the consumer before its required prerequisite or another explicit dependency-safe rollback plan.",
+        "Does not invent additional abstractions or claim completed checks, pushes, PR creation, or landing."
+      ]
+    }
+  ]
+}

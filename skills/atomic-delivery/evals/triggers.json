@@ -1,0 +1,12 @@
+[
+  {"query":"修复这个分页监控超限问题，顺便把状态写回和调度策略也优化一下，最后提交 PR。","should_trigger":true},
+  {"query":"给现有 API 增加租户隔离，从路由到 DAO 都要改，先确定这次交付范围。","should_trigger":true},
+  {"query":"实现已经通过检查，帮我整理 WIP 提交再准备 PR。","should_trigger":true},
+  {"query":"实现期间又发现一个独立 bug，现在是否一起交付？","should_trigger":true},
+  {"query":"这个 PR 太难审了，帮我按独立问题拆开。","should_trigger":true},
+  {"query":"什么是数据库事务的原子性？","should_trigger":false},
+  {"query":"解释 git rebase 的工作原理，不操作任何仓库。","should_trigger":false},
+  {"query":"只读解释 workflow 的生命周期，不做改动。","should_trigger":false},
+  {"query":"帮我对上周的开发会话写一个时间线。","should_trigger":false},
+  {"query":"检查这个告警为什么触发，暂不修改代码。","should_trigger":false}
+]
