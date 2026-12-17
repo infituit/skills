@@ -22,6 +22,7 @@
       "description": "Skills for managing development workflow tasks such as issues, branches, and pull requests.",
       "skills": [
         "create-github-pr",
+        "atomic-delivery",
         "reviewer-friendly-pr-split",
         "restructure-github-prs",
         "issue-from-idea",
